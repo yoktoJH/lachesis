@@ -118,9 +118,11 @@ struct noise_generator
 template <memory_operation_t op>
 void insert_noise(char *name, int32_t line)
 {
-
+  if (get_use_noise() == false){
+    return;
+  }
   std::vector<memop_filter> &filters = get_filters(op);
-  noise_config_t noise = get_default_noise(op);
+  noise_config_t& noise = get_default_noise(op);
   for (memop_filter &filter : filters)
   {
     if (filter.line == line && std::strcmp(filter.variable_name.c_str(), name) == 0)

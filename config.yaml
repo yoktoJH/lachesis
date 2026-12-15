@@ -1,5 +1,6 @@
 analysis: "atomrace"
 static_analysis_file: "result.yml"
+use_noise: true
 noise:
   default:
     write:

@@ -18,6 +18,7 @@ struct config
     std::map<memory_operation_t, noise_config_t> static_analysis_noise;
     std::map<memory_operation_t, std::vector<memop_filter>> filters;
     std::vector<std::string> config_strings;
+    bool use_noise;
 };
 
 static struct config global_config{};
@@ -153,7 +154,8 @@ void load_config()
     config["static_analysis_file"].load(&static_analysis_file);
     config["analysis"].load(&(global_config.analysis));
     run_analysis_init();
-    
+
+    config["use_noise"].load(&(global_config.use_noise));
     load_noise_config(config["noise"]["default"], global_config.default_noise);
     load_noise_config(config["noise"]["static_detections"], global_config.static_analysis_noise);
 
@@ -190,4 +192,8 @@ noise_config_t &get_default_noise(memory_operation_t op)
 noise_config_t &get_targeted_noise(memory_operation_t op)
 {
     return global_config.static_analysis_noise[op];
+}
+
+bool get_use_noise(){
+    return global_config.use_noise;
 }
