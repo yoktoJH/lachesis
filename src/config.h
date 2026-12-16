@@ -7,9 +7,9 @@
 
 std::vector<memop_filter>& get_filters(memory_operation_t op);
 
-noise_config_t& get_default_noise(memory_operation_t op);
+const noise_config_t& get_default_noise(memory_operation_t op);
 
-noise_config_t& get_targeted_noise(memory_operation_t op);
+const noise_config_t& get_targeted_noise(memory_operation_t op);
 bool get_use_noise();
 void load_config();
 #endif //__LLVMTOOL_LACHESIS_CONFIG__

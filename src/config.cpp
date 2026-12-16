@@ -184,12 +184,12 @@ std::vector<memop_filter> &get_filters(memory_operation_t op)
     return global_config.filters[op];
 }
 
-noise_config_t &get_default_noise(memory_operation_t op)
+const noise_config_t &get_default_noise(memory_operation_t op)
 {
     return global_config.default_noise[op];
 }
 
-noise_config_t &get_targeted_noise(memory_operation_t op)
+const noise_config_t &get_targeted_noise(memory_operation_t op)
 {
     return global_config.static_analysis_noise[op];
 }
